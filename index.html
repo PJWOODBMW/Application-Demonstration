@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Front Desk Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: narrow header, live-chat prompt panel with example questions, three-step explainer, short about. Blueprint-paper look. */
+:root{--bg:#f3f5fb;--surface:#ffffff;--ink:#0f1a36;--muted:#55617f;--line:#ccd5ea;--blue:#1d3f9e;--accent:#d9480f;--accent-ink:#ffffff;--bubble:#e6ecfa;--grid:rgba(29,63,158,.07);--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1430;--surface:#121e42;--ink:#e8edfb;--muted:#9aa8cc;--line:#2a3a6b;--blue:#8fb0ff;--accent:#ff8a4c;--accent-ink:#1a0d03;--bubble:#1c2b5c;--grid:rgba(143,176,255,.07);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1430;--surface:#121e42;--ink:#e8edfb;--muted:#9aa8cc;--line:#2a3a6b;--blue:#8fb0ff;--accent:#ff8a4c;--accent-ink:#1a0d03;--bubble:#1c2b5c;--grid:rgba(143,176,255,.07);color-scheme:dark}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+<style>
+header{padding:48px 20px 28px}
+.eyebrow{font:500 13px var(--mono);color:var(--blue);letter-spacing:.04em;text-transform:uppercase}
+header h1{font-size:clamp(34px,6vw,56px);font-weight:700;margin:10px 0 14px}
+header p{max-width:62ch;font-size:19px;color:var(--muted);margin:0}
+</style>
+<div class="eyebrow">Blueprint AI &middot; Nampa, Idaho</div>
+<h1>AI Front Desk</h1>
+<p>A chat assistant for a local business website. The owner types in the facts once. Visitors get answers at any hour, and every question the assistant can't answer becomes a lead the owner can follow up on.</p>
+</header>
+
+<main class="wrap">
+
+<section aria-labelledby="demo-h">
+<style>
+#demo-h{font-size:22px;margin:8px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;max-width:78ch}
+.card h3{font:600 13px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.card p{margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:500 15px var(--sans);cursor:pointer;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+.chips button:hover{border-color:var(--accent)}
+.status{font-size:14px;color:var(--muted);margin:14px 0 0;min-height:1.4em}
+.status.warn{color:var(--accent)}
+</style>
+<h2 id="demo-h">Try it</h2>
+<p class="sub">This is the real assistant, the same one businesses would put on their own sites. Use the chat bubble in the corner of this page, or tap a question below.</p>
+<div class="card">
+  <h3>Example questions</h3>
+  <p>Tap one to send it to the assistant, or type your own.</p>
+  <div class="chips" id="chips"></div>
+  <p class="status" id="status" role="status"></p>
+</div>
+</section>
+
+<section aria-labelledby="how-h">
+<style>
+#how-h{font-size:22px;margin:44px 0 14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.steps li::before{content:"0" counter(s);font:500 13px var(--mono);color:var(--accent)}
+.steps b{display:block;margin:6px 0 4px;font-size:17px}
+.steps span{color:var(--muted);font-size:15px}
+@media (max-width:780px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2 id="how-h">How it works</h2>
+<ol class="steps">
+  <li><b>The owner writes the facts</b><span>Hours, prices, service area, booking, payment. Plain text, no code.</span></li>
+  <li><b>A visitor asks a question</b><span>Claude answers from those facts only. It is told not to guess.</span></li>
+  <li><b>Unanswered questions become leads</b><span>When the facts don't cover a question, it collects a name and contact so the owner can reply.</span></li>
+</ol>
+</section>
+
+<section aria-labelledby="about-h">
+<style>
+#about-h{font-size:22px;margin:44px 0 12px}
+.about{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:18px 20px;max-width:78ch}
+.about p{margin:0 0 10px}
+.about p:last-child{margin:0}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+</style>
+<h2 id="about-h">About the builder</h2>
+<div class="about">
+  <p>I'm Payne Woodard, a junior at Ridgevue High School in Nampa, Idaho, planning to study mechanical engineering.</p>
+  <p>I built AI Front Desk for local businesses in the Treasure Valley, and I'm also building ORION, a personal AI assistant that controls my Windows PC. I swim for the Boise YMCA Swim Team, with a low 22-second 50 freestyle.</p>
+</div>
+</section>
+
+</main>
+<footer class="wrap">Blueprint AI &middot; Nampa, Idaho</footer>
+
+<script>
+var QUESTIONS = [
+  "What does an AI front desk do?",
+  "What happens when it can't answer a question?",
+  "Who built this?",
+  "How do I get one for my business?"
+];
+var chips = document.getElementById("chips");
+var statusEl = document.getElementById("status");
+
+QUESTIONS.forEach(function (t) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.textContent = t;
+  b.addEventListener("click", function () {
+    if (window.AIFrontDesk && typeof window.AIFrontDesk.send === "function") {
+      statusEl.className = "status";
+      statusEl.textContent = "";
+      window.AIFrontDesk.open();
+      window.AIFrontDesk.send(t);
+    } else {
+      statusEl.className = "status warn";
+      statusEl.textContent = "The chat is still loading. Try again in a moment.";
+    }
+  });
+  chips.appendChild(b);
+});
+
+setTimeout(function () {
+  if (!window.AIFrontDesk) {
+    statusEl.className = "status warn";
+    statusEl.textContent = "The live chat did not load. Refresh the page, or email payne@blueprintaiidaho.com.";
+  }
+}, 6000);
+</script>
+
+<!-- Live assistant. Replace YOUR-CLIENT-ID with the client ID from the Blueprint AI admin panel. -->
+<script src="https://blueprintaiidaho.com/widget.js" data-client="YOUR-CLIENT-ID" data-open="true" async></script>
+</body>
+</html>
